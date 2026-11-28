@@ -75,25 +75,12 @@
   line-height: 1;
   letter-spacing: -1px;
   color: $color-white;
-  /* keep icon + num on one line */
+  /* keep num on one line */
   white-space: nowrap;
 
   @include md {
     font-size: 30px;
     letter-spacing: -1.5px;
-  }
-}
-
-/* icon before num (e.g. globe) */
-.numIcon {
-  display: inline-flex;
-  margin-right: 6px;
-  color: #6e9bf7;
-  vertical-align: middle;
-
-  svg {
-    width: 0.8em;
-    height: 0.8em;
   }
 }
 
