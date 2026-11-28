@@ -2,6 +2,8 @@
 export interface IStat {
   num: string;
   label: string;
+  // Optional icon key shown before num (e.g. "globe").
+  icon?: 'globe';
 }
 
 // Advantages section content from Contentful.
