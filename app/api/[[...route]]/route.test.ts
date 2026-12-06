@@ -144,3 +144,77 @@ describe('POST /api/submit', () => {
     expect((await submit(POST, VALID, '5.6.7.8')).status).toBe(200);
   });
 });
+
+describe('POST /api/telegram (бот)', () => {
+  const SECRET = 'hook-secret';
+
+  beforeEach(() => {
+    vi.stubEnv('TELEGRAM_BOT_TOKEN', 'test-token');
+    vi.stubEnv('TELEGRAM_CHAT_ID', '42');
+    vi.stubEnv('TELEGRAM_WEBHOOK_SECRET', SECRET);
+    vi.stubEnv('CRM_WEB_FORM_URL', CRM_URL);
+    vi.stubEnv('CRM_WEB_FORM_TOKEN', 'crm-token');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  function hook(
+    POST: (req: Request) => Response | Promise<Response>,
+    update: unknown,
+    secret = SECRET,
+  ) {
+    return POST(
+      new Request('http://localhost/api/telegram', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-telegram-bot-api-secret-token': secret,
+        },
+        body: JSON.stringify(update),
+      }),
+    );
+  }
+
+  const msg = (text: string) => ({
+    message: { chat: { id: 7, type: 'private' }, from: { username: 'ivan' }, text },
+  });
+
+  it('401 без верного секрета, Telegram не трогаем', async () => {
+    const fetchMock = mockFetch('ok', 'ok');
+    const res = await hook(await loadRoute(), msg('/start'), 'wrong');
+    expect(res.status).toBe(401);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('полный диалог: лид уходит в рабочий чат и CRM', async () => {
+    const fetchMock = mockFetch('ok', 'ok');
+    const POST = await loadRoute();
+    for (const text of ['/start', 'питання', 'Іван', 'Телефон', '+380991112233']) {
+      expect((await hook(POST, msg(text))).status).toBe(200);
+    }
+    const bodies = fetchMock.mock.calls.map(([url, init]) => ({
+      url: String(url),
+      body: JSON.parse(String(init?.body)),
+    }));
+    // лид в рабочий чат
+    const lead = bodies.find((b) => b.body.chat_id === '42');
+    expect(lead?.body.text).toContain('Імʼя: Іван');
+    // лид в CRM
+    const crm = bodies.find((b) => b.url === CRM_URL);
+    expect(crm?.body).toMatchObject({ name: 'Іван', phone: '+380991112233', question: 'питання' });
+  });
+
+  it('нажатие кнопки подтверждается answerCallbackQuery', async () => {
+    const fetchMock = mockFetch('ok', 'ok');
+    const POST = await loadRoute();
+    await hook(POST, {
+      callback_query: { id: 'cb9', data: 'Телефон', message: { chat: { id: 7 } } },
+    });
+    expect(String(fetchMock.mock.calls[0][0])).toContain('/answerCallbackQuery');
+  });
+});
