@@ -15,6 +15,9 @@ describe('parseUtm', () => {
       parseUtm('?utm_source=google&utm_medium=cpc&utm_term=&foo=bar&gclid=abc'),
     ).toEqual({ utm_source: 'google', utm_medium: 'cpc', gclid: 'abc' });
   });
+  it('ловит iOS-замены gclid', () => {
+    expect(parseUtm('?gbraid=g1&wbraid=w1')).toEqual({ gbraid: 'g1', wbraid: 'w1' });
+  });
   it('пусто без меток', () => {
     expect(parseUtm('?page=2')).toEqual({});
   });

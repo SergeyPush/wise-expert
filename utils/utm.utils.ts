@@ -13,6 +13,9 @@ export const UTM_KEYS = [
   'utm_term',
   'utm_content',
   'gclid',
+  // замена gclid для кликов с iOS (gbraid — из приложений, wbraid — из веба)
+  'gbraid',
+  'wbraid',
   'fbclid',
 ] as const;
 

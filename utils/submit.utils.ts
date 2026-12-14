@@ -6,7 +6,7 @@
 import { UTM_KEYS } from '@/utils/utm.utils';
 
 // ---------- Ограничения на тело заявки ----------
-// Форма шлёт name, phone, question + до 7 полей калькулятора + до 7 UTM/click id.
+// Форма шлёт name, phone, question + до 7 полей калькулятора + до 9 UTM/click id.
 // Лимиты с запасом, но так, чтобы бот не мог прислать мегабайтный JSON или сотню полей.
 export const MAX_FIELDS = 30;
 export const MAX_KEY_LENGTH = 64;
