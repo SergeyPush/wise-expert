@@ -6,8 +6,15 @@ import 'swiper/css/pagination';
 import type { AppProps } from 'next/app';
 import Layout from '@/components/Layout';
 import { ContextProvider } from '@/context/GlobalContext';
+import { useEffect } from 'react';
+import { captureUtm } from '@/utils/utm.utils';
 
 export default function App({ Component, pageProps, router }: AppProps) {
+  // ловим UTM из URL при заходе и клиентских переходах — для заявок в CRM
+  useEffect(() => {
+    captureUtm(window.location.search);
+  }, [router.asPath]);
+
   return (
     <ContextProvider>
       <Layout>

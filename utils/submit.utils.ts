@@ -3,11 +3,12 @@
  * сборка Telegram-сообщения. Вынесена из роута, чтобы покрыть юнит-тестами
  * (utils/submit.utils.test.ts) без поднятия Next.
  */
+import { UTM_KEYS } from '@/utils/utm.utils';
 
 // ---------- Ограничения на тело заявки ----------
-// Форма шлёт name, phone, question + до 7 полей калькулятора. Лимиты с запасом,
-// но так, чтобы бот не мог прислать мегабайтный JSON или сотню полей.
-export const MAX_FIELDS = 20;
+// Форма шлёт name, phone, question + до 7 полей калькулятора + до 7 UTM/click id.
+// Лимиты с запасом, но так, чтобы бот не мог прислать мегабайтный JSON или сотню полей.
+export const MAX_FIELDS = 30;
 export const MAX_KEY_LENGTH = 64;
 export const MAX_VALUE_LENGTH = 2000;
 export const REQUIRED_FIELDS = ['name', 'phone'] as const;
@@ -70,14 +71,30 @@ export function escapeHtml(text: string): string {
     .replace(/>/g, '&gt;');
 }
 
+/**
+ * UTM-метки в Telegram не мешают: свёрнутая цитата (blockquote expandable),
+ * в чате видна одна строка, раскрывается по тапу. Пусто, если меток нет.
+ */
+export function formatUtmBlock(formData: FormData): string {
+  const lines = UTM_KEYS.filter((k) => formData[k]).map(
+    (k) => `${k}: ${escapeHtml(formData[k])}`,
+  );
+  if (!lines.length) return '';
+  return `<blockquote expandable>📊 UTM\n${lines.join('\n')}</blockquote>`;
+}
+
 export function prepareTelegramMessage(formData: FormData): string {
   let message = '<b>Новая заявка</b>\n\n';
   for (const [key, value] of Object.entries(formData)) {
+    // метки — отдельным свёрнутым блоком ниже
+    if ((UTM_KEYS as readonly string[]).includes(key)) continue;
     message += `<b>${escapeHtml(key)}:</b> ${escapeHtml(value)}\n`;
   }
-  if (message.length <= TELEGRAM_MAX_LENGTH) return message;
+  const utmBlock = formatUtmBlock(formData);
+  if (message.length + utmBlock.length <= TELEGRAM_MAX_LENGTH) return message + utmBlock;
   // Обрезаем по границе строки, чтобы не оставить незакрытый <b> или
-  // разрезанную сущность &amp; — иначе Telegram снова ответит 400
+  // разрезанную сущность &amp; — иначе Telegram снова ответит 400.
+  // Блок меток при обрезке отбрасываем: они всё равно есть в CRM
   const cut = message.slice(0, TELEGRAM_TRUNCATE_AT);
   const lastLine = cut.lastIndexOf('\n');
   return (lastLine > 0 ? cut.slice(0, lastLine) : cut) + TRUNCATED_MARK;

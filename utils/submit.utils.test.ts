@@ -80,6 +80,14 @@ describe('escapeHtml / prepareTelegramMessage', () => {
     expect(msg).toBe('<b>Новая заявка</b>\n\n<b>name:</b> Іван\n<b>question:</b> 1&lt;2\n');
   });
 
+  it('UTM-метки — свёрнутым блоком в конце, не в основном списке', () => {
+    const msg = prepareTelegramMessage({ name: 'Іван', utm_source: 'google', gclid: 'a<b' });
+    expect(msg).toBe(
+      '<b>Новая заявка</b>\n\n<b>name:</b> Іван\n' +
+        '<blockquote expandable>📊 UTM\nutm_source: google\ngclid: a&lt;b</blockquote>',
+    );
+  });
+
   it('обрезает длинное сообщение до лимита Telegram по границе строки', () => {
     const data = Object.fromEntries(
       Array.from({ length: 5 }, (_, i) => [`f${i}`, 'x'.repeat(MAX_VALUE_LENGTH)]),
