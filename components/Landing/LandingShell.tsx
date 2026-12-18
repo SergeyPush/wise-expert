@@ -9,7 +9,7 @@ const Confirmation = dynamic(() => import('@/components/Common/Confirmation'), {
 
 /**
  * Оболочка лендинга: шрифт, футер и модалка подтверждения — всё, что
- * одинаково на /, /fop и /tov. Список секций каждая страница задаёт сама,
+ * одинаково на /, /fop, /tov, /dija и /zvitnist. Список секций каждая страница задаёт сама,
  * поэтому здесь нет ни флагов страницы, ни слотов.
  */
 const LandingShell = ({ children }: { children: React.ReactNode }) => {

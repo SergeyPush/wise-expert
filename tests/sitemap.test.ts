@@ -75,6 +75,14 @@ describe('sitemap.xml', () => {
     expect(xml).toContain('<lastmod>2026-11-01</lastmod>');
   });
 
+  it('содержит /zvitnist со своей датой открытия для индексации', async () => {
+    contentfulUp();
+    const xml = await render(await loadSitemap());
+    expect(xml).toContain(
+      '<loc>https://wisexpert.com.ua/zvitnist</loc>\n    <lastmod>2026-12-18</lastmod>',
+    );
+  });
+
   it('в пределах часа отдаёт кэш без запросов в Contentful', async () => {
     contentfulUp();
     const gssp = await loadSitemap();
