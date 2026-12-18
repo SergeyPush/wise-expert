@@ -15,7 +15,7 @@ import YearReportForm from '@/components/YearReport/YearReportForm';
 const SEO = {
   title: 'Разова звітність для ФОП і ТОВ — подача звітів | WisExpert',
   description:
-    'Разова подача звітності для ФОП і ТОВ без абонентського обслуговування. Залиште заявку — бухгалтер WisExpert звʼяжеться та підкаже, що потрібно для подачі.',
+    'Разова подача звітності для ФОП і ТОВ. Залиште заявку — бухгалтер WisExpert звʼяжеться та підкаже, що потрібно для подачі.',
   canonical: 'https://wisexpert.com.ua/zvitnist',
 };
 

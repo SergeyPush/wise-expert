@@ -14,7 +14,7 @@ export const LINKS: ILink[] = [
       { id: 'fop', title: 'ФОП', link: '/fop' },
       { id: 'tov', title: 'ТОВ', link: '/tov' },
       { id: 'dija', title: 'Дія Сіті', link: '/dija' },
-      // Разова послуга: подання звітності без постійного обслуговування
+      // Разова послуга: подання звітності для ФОП і ТОВ
       { id: 'zvitnist', title: 'Разова звітність', link: '/zvitnist' },
     ],
   },
