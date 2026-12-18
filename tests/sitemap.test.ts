@@ -12,7 +12,7 @@ const contentful = vi.hoisted(() => ({
 vi.mock('@/utils/contentful.api', () => ({ default: contentful }));
 
 const SERVICES = Object.keys(SERVICE_SLUG_TO_CONTENTFUL_ID).length;
-const STATIC_PAGES = 5;
+const STATIC_PAGES = 6;
 const HOUR = 60 * 60 * 1000;
 
 /** Contentful отвечает: 2 статьи блога, у услуг — дата обновления */
@@ -73,6 +73,14 @@ describe('sitemap.xml', () => {
     expect(urlCount(xml)).toBe(STATIC_PAGES + SERVICES + 2);
     expect(xml).toContain('<loc>https://wisexpert.com.ua/blog/post-a</loc>');
     expect(xml).toContain('<lastmod>2026-11-01</lastmod>');
+  });
+
+  it('содержит /zvitnist со своей датой открытия для индексации', async () => {
+    contentfulUp();
+    const xml = await render(await loadSitemap());
+    expect(xml).toContain(
+      '<loc>https://wisexpert.com.ua/zvitnist</loc>\n    <lastmod>2026-12-18</lastmod>',
+    );
   });
 
   it('в пределах часа отдаёт кэш без запросов в Contentful', async () => {

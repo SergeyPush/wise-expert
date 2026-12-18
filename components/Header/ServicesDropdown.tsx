@@ -9,7 +9,8 @@ interface ServicesDropdownProps {
 }
 
 /**
- * Десктопный пункт «Послуги» со списком ФОП / ТОВ. Отдельной страницы услуг
+ * Десктопный пункт «Послуги» со списком из LINKS (ФОП, ТОВ, Дія Сіті,
+ * Разова звітність). Отдельной страницы услуг
  * нет, поэтому сам пункт не ссылка, а кнопка: открывается наведением и
  * клавиатурой, закрывается по Esc, клику вне и переходу по ссылке.
  *
@@ -119,7 +120,9 @@ const ServicesDropdown = ({
       {isOpen && (
         <ul
           role="menu"
-          className="absolute left-0 top-full z-50 min-w-[160px] overflow-hidden rounded-xl border border-color-border bg-color-white py-1 shadow-elevated"
+          // whitespace-nowrap: длинные пункты («Разова звітність») не переносятся,
+          // список растягивается по самому широкому
+          className="absolute left-0 top-full z-50 min-w-[160px] whitespace-nowrap overflow-hidden rounded-xl border border-color-border bg-color-white py-1 shadow-elevated"
         >
           {children.map((child, index) => (
             <li key={child.id} role="none">

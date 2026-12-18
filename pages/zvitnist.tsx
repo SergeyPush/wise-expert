@@ -6,18 +6,34 @@ import YearReportForm from '@/components/YearReport/YearReportForm';
 
 /**
  * /zvitnist — запись на подачу звітності (бывшая n8n-форма «Yearly report»).
- * Ссылку раздают клиентам напрямую, поэтому страница закрыта от индексации
- * и не попадает в sitemap. LandingShell даёт шрифт, футер и модалку
+ * Есть в меню «Послуги» как «Разова звітність», индексируется и есть
+ * в sitemap. LandingShell даёт шрифт, футер и модалку
  * «Ваше повідомлення відправлене».
  */
+// Тексты для выдачи Google и превью в мессенджерах; на странице не видны.
+// Ключ «разова звітність для ФОП і ТОВ» — в начале title и description
+const SEO = {
+  title: 'Разова звітність для ФОП і ТОВ — подача звітів | WisExpert',
+  description:
+    'Разова подача звітності для ФОП і ТОВ. Залиште заявку — бухгалтер WisExpert звʼяжеться та підкаже, що потрібно для подачі.',
+  canonical: 'https://wisexpert.com.ua/zvitnist',
+};
+
 export default function ZvitnistPage() {
   return (
     <LandingShell>
       <NextSeo
-        title="Запис на подачу звітності | WisExpert"
-        description="Залиште заявку — бухгалтер WisExpert звʼяжеться з вами щодо подачі звітності."
-        noindex
-        nofollow
+        title={SEO.title}
+        description={SEO.description}
+        canonical={SEO.canonical}
+        openGraph={{
+          title: SEO.title,
+          description: SEO.description,
+          url: SEO.canonical,
+          type: 'website',
+          locale: 'uk_UA',
+          siteName: 'WisExpert',
+        }}
       />
       {/* Тёмная полоса сверху, как на /blog: хедер прозрачный с белым меню
           и на светлом фоне не читается */}
