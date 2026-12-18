@@ -12,7 +12,7 @@ const contentful = vi.hoisted(() => ({
 vi.mock('@/utils/contentful.api', () => ({ default: contentful }));
 
 const SERVICES = Object.keys(SERVICE_SLUG_TO_CONTENTFUL_ID).length;
-const STATIC_PAGES = 5;
+const STATIC_PAGES = 6;
 const HOUR = 60 * 60 * 1000;
 
 /** Contentful отвечает: 2 статьи блога, у услуг — дата обновления */

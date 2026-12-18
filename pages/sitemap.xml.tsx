@@ -46,6 +46,8 @@ function staticUrls(blogLastmod = FALLBACK_DATE): SitemapUrl[] {
     { loc: `${BASE_URL}/fop`, lastmod: FALLBACK_DATE, changefreq: 'weekly', priority: '0.9' },
     { loc: `${BASE_URL}/tov`, lastmod: FALLBACK_DATE, changefreq: 'weekly', priority: '0.9' },
     { loc: `${BASE_URL}/dija`, lastmod: FALLBACK_DATE, changefreq: 'weekly', priority: '0.9' },
+    // Разова звітність: страница-форма, контент не из Contentful
+    { loc: `${BASE_URL}/zvitnist`, lastmod: FALLBACK_DATE, changefreq: 'monthly', priority: '0.8' },
     { loc: `${BASE_URL}/blog`, lastmod: blogLastmod, changefreq: 'weekly', priority: '0.7' },
   ];
 }
